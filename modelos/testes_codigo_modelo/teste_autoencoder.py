@@ -15,7 +15,7 @@ def rodar_teste_autoencoder():
 
     assert reconstruida.shape == lote_falso.shape, f"Erro: formato de saída {reconstruida.shape} difere da entrada!";
     assert reconstruida.min() >= 0.0 and reconstruida.max() <= 1.0, "Erro: saída fora do intervalo [0, 1]!";
-    assert logits_veredito.shape == (16, 1), f"Erro: esperado (16, 1) para veredito, veio {logits_veredito.shape}";
+    assert logits_veredito.shape == (16, 3), f"Erro: esperado (16, 3) para veredito, veio {logits_veredito.shape}";
     assert nivel_suspeita.shape == (16, 1), f"Erro: esperado (16, 1) para nível, veio {nivel_suspeita.shape}";
     assert nivel_suspeita.min() >= 0.0 and nivel_suspeita.max() <= 1.0, "Erro: nível de suspeita fora de [0, 1]!";
     assert erros.shape == (16,), f"Erro: esperado vetor de 16 erros, veio {erros.shape}";
@@ -40,7 +40,7 @@ def rodar_teste_autoencoder():
         f"Prob: {resultado_inspecao['probabilidade_suspeita']:.2f}% | "
         f"Nível: {resultado_inspecao['nivel_suspeita_pct']:.2f}% ({resultado_inspecao['grau_risco']})"
     );
-    print("✅ Teste do Autoencoder + Inspetor Neural passou com sucesso!");
+    print("Teste do Autoencoder + Inspetor Neural passou com sucesso!");
 
 
 if __name__ == "__main__":
